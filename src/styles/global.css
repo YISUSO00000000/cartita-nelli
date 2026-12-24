@@ -1,0 +1,22 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #101b32;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f9f2e9;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 45%, #243b5b 0%, #15243d 48%, #0b1426 100%);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+}

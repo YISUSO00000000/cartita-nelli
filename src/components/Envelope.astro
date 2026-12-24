@@ -1,0 +1,463 @@
+﻿---
+---
+
+<div class="experience" id="experience">
+  <main class="envelope-stage">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta navideña">
+      <div class="airmail-border"></div>
+      <div class="envelope-body"></div>
+
+      <div class="top-flap-wrap">
+        <div class="top-flap"></div>
+      </div>
+
+      <img
+        src="/images/para-la-mas-bonita.webp"
+        alt="Para la más bonita"
+        class="envelope-label-img"
+        decoding="sync"
+        fetchpriority="high"
+      />
+
+      <div class="seal" id="seal">
+        <img
+          src="/images/sellito.webp"
+          alt="Sello de lacre rosa Feliz Navidad Nelli"
+          class="seal-img"
+          decoding="sync"
+          fetchpriority="high"
+        />
+      </div>
+
+      <img
+        src="/images/toca-para-ver-la-carta.webp"
+        alt="Toca para ver la carta"
+        class="open-hint-img"
+        id="openHint"
+        decoding="sync"
+      />
+    </div>
+  </main>
+
+  <section class="letter-screen" id="letterScreen" aria-hidden="true">
+    <article class="letter-sheet">
+      <div class="paper-card">
+        <div class="card-top-row">
+          <div class="salutation-block">
+            <img
+              src="/images/hola-nelli.webp"
+              alt="Querida Nelli"
+              class="nelli-script-img"
+              decoding="sync"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+
+        <div class="lined-copy" id="linedCopy">
+          <div class="line-row">Feliz Navidad, mi niña hermosa. Ojalá</div>
+          <div class="line-row">esta noche te regale paz, abrazos que</div>
+          <div class="line-row">curen y esa sonrisa que ilumina todo</div>
+          <div class="line-row">cuando llegas.</div>
+          <div class="line-row">Gracias por existir, por tu forma tan</div>
+          <div class="line-row">bonita de ser y por hacer que hasta</div>
+          <div class="line-row">los días simples se sientan especiales.</div>
+          <div class="line-row">Que nunca te falte luz, cariño ni</div>
+          <div class="line-row">motivos para presumir lo increíble</div>
+          <div class="line-row">que eres. Hoy y siempre, te deseo lo</div>
+          <div class="line-row">más bonito del mundo.</div>
+        </div>
+
+        <div class="card-bottom-row">
+          <div class="signoff-block">
+            <div class="de-line">Con cariño de:</div>
+            <div class="yisus-name">Yisus ♥</div>
+          </div>
+          <div class="wish-img-wrap">
+            <img
+              src="/images/feliz-navidad.webp"
+              alt="Feliz Navidad"
+              class="wish-img"
+              decoding="sync"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="replay-btn" id="replayBtn">Volver al sobre</button>
+    </article>
+  </section>
+</div>
+
+<style>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff5f8;
+  }
+
+  :root {
+    --border-size: 16px;
+    --stripe-pink-deep: #e87a9c;
+    --stripe-pink-soft: #f9c8d8;
+    --stripe-white: #ffffff;
+    --paper-cream: #fff9fb;
+    --ink-rose: #c93b68;
+    --ink-dark: #38252d;
+    --stripe-bg: repeating-linear-gradient(
+      135deg,
+      var(--stripe-pink-deep) 0px,
+      var(--stripe-pink-deep) 20px,
+      var(--stripe-white) 20px,
+      var(--stripe-white) 40px,
+      var(--stripe-pink-soft) 40px,
+      var(--stripe-pink-soft) 60px,
+      var(--stripe-white) 60px,
+      var(--stripe-white) 80px
+    );
+    --font-letter: 'Segoe Script', 'Bradley Hand', 'Lucida Handwriting', cursive;
+  }
+
+  .experience {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: var(--font-letter);
+  }
+
+  .envelope-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+
+  .envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    background: var(--stripe-bg);
+    user-select: none;
+  }
+
+  .airmail-border,
+  .envelope-body {
+    position: absolute;
+    inset: var(--border-size);
+    border-radius: 14px;
+  }
+
+  .airmail-border { z-index: 0; background: #ffffff; }
+  .envelope-body {
+    z-index: 1;
+    background: #ffffff;
+    box-shadow: inset 0 0 0 1.5px rgba(217, 122, 154, 0.22);
+  }
+
+  .top-flap-wrap {
+    position: absolute;
+    z-index: 6;
+    inset: var(--border-size) var(--border-size) auto;
+    height: calc(49% + 4px);
+    filter: drop-shadow(0 9px 15px rgba(135, 70, 96, 0.11));
+  }
+
+  .top-flap {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px 14px 52% 52% / 14px 14px calc(33% + 4px) calc(33% + 4px);
+    background: linear-gradient(180deg, #ffffff 0%, #fcf8fa 100%);
+    border-bottom: 1.5px solid rgba(217, 122, 154, 0.18);
+  }
+
+  .envelope-label-img {
+    position: absolute;
+    z-index: 9;
+    top: 10.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(72%, 290px);
+    height: auto;
+    object-fit: contain;
+    filter: saturate(0.92) contrast(1.02) drop-shadow(0 4px 10px rgba(135, 52, 82, 0.12));
+    pointer-events: none;
+  }
+
+  .seal {
+    position: absolute;
+    z-index: 10;
+    top: calc(53.5% + 2px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(118px, 29vw, 156px);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 8px 16px rgba(165, 52, 92, 0.24));
+  }
+
+  .seal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .open-hint-img {
+    position: absolute;
+    z-index: 11;
+    left: 50%;
+    bottom: 4.5%;
+    transform: translateX(-50%);
+    width: min(76%, 320px);
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .letter-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: none;
+    justify-content: center;
+    align-items: stretch;
+    padding: var(--border-size);
+    background: var(--stripe-bg);
+  }
+
+  .experience.finished .envelope-stage {
+    display: none;
+  }
+
+  .experience.finished .letter-screen {
+    display: flex;
+  }
+
+  .letter-sheet {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(12px, 2vh, 22px) clamp(12px, 3vw, 56px) clamp(46px, 6.5vh, 62px);
+    background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fcebf1 100%);
+    overflow: hidden;
+  }
+
+  .paper-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    align-self: center;
+    flex: 1;
+    min-height: 0;
+    background: var(--paper-cream);
+    border-radius: 10px;
+    border: 2px solid rgba(217, 122, 154, 0.42);
+    padding: clamp(12px, 2vh, 24px) clamp(12px, 2.6vw, 32px) clamp(14px, 2.2vh, 22px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow:
+      inset 0 0 0 4px rgba(255, 255, 255, 0.8),
+      0 14px 36px rgba(135, 52, 82, 0.14);
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .salutation-block {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nelli-script-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(88px, 14.5vh, 148px);
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .lined-copy {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(11, minmax(0, 1fr));
+    margin: clamp(6px, 1.2vh, 12px) 0;
+  }
+
+  .line-row {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 4px 3px 0;
+    border-bottom: 2px solid rgba(217, 122, 154, 0.65);
+    font-family: var(--font-letter);
+    font-size: clamp(14px, 3.6vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ink-dark);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .card-bottom-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .signoff-block {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    border-bottom: 2px solid rgba(217, 122, 154, 0.65);
+    padding-bottom: 4px;
+  }
+
+  .de-line {
+    font-family: var(--font-letter);
+    font-size: clamp(13px, 1.9vh, 18px);
+    font-weight: 700;
+    color: var(--ink-rose);
+    line-height: 1.1;
+  }
+
+  .yisus-name {
+    font-family: var(--font-letter);
+    font-size: clamp(18px, 2.7vh, 27px);
+    font-weight: 700;
+    color: var(--ink-dark);
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+
+  .wish-img-wrap {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .wish-img {
+    display: block;
+    width: auto;
+    height: clamp(72px, 12vh, 124px);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .replay-btn {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: clamp(8px, 1.4vh, 14px);
+    z-index: 30;
+    padding: 6px 16px;
+    border: 1px solid rgba(201, 59, 104, 0.32);
+    border-radius: 999px;
+    background: rgba(255, 249, 251, 0.96);
+    color: var(--ink-rose);
+    font-family: var(--font-letter);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(135, 52, 82, 0.16);
+  }
+</style>
+
+<script>
+  const exp = document.getElementById("experience");
+  const envelope = document.getElementById("envelope");
+  const letterScreen = document.getElementById("letterScreen");
+  const linedCopy = document.getElementById("linedCopy");
+  const replayBtn = document.getElementById("replayBtn");
+
+  ["/images/hola-nelli.webp", "/images/feliz-navidad.webp"].forEach((src) => {
+    const img = new Image();
+    img.decoding = "sync";
+    img.src = src;
+  });
+
+  const fitLinesToCard = () => {
+    if (!linedCopy) return;
+    const rows = Array.from(linedCopy.querySelectorAll(".line-row"));
+    if (!rows.length) return;
+
+    rows.forEach((row) => {
+      row.style.fontSize = "";
+    });
+
+    const baseSize = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
+    let size = baseSize;
+    const minSize = 11.5;
+
+    while (size > minSize && rows.some((row) => row.scrollWidth > row.clientWidth + 1)) {
+      size -= 0.5;
+      rows.forEach((row) => {
+        row.style.fontSize = `${size}px`;
+      });
+    }
+  };
+
+  const goToLetter = () => {
+    if (!exp) return;
+    exp.classList.remove("opening", "leaving");
+    exp.classList.add("finished");
+    letterScreen?.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(fitLinesToCard);
+  };
+
+  const goToEnvelope = () => {
+    if (!exp) return;
+    exp.classList.remove("opening", "leaving", "finished");
+    letterScreen?.setAttribute("aria-hidden", "true");
+  };
+
+  envelope?.addEventListener("click", (e) => {
+    e.stopImmediatePropagation();
+    goToLetter();
+  }, true);
+
+  envelope?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      goToLetter();
+    }
+  }, true);
+
+  replayBtn?.addEventListener("click", goToEnvelope);
+  window.addEventListener("resize", fitLinesToCard);
+  if (linedCopy && "ResizeObserver" in window) {
+    new ResizeObserver(fitLinesToCard).observe(linedCopy);
+  }
+</script>
