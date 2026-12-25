@@ -43,7 +43,13 @@
     <article class="letter-sheet">
       <div class="paper-card">
         <div class="card-top-row">
-          <h1 class="greeting-heading">Feliz Navidad, bonita. ❤️🎄</h1>
+          <img
+            src="/images/hola-nelli.webp"
+            alt="Querida Nelli"
+            class="nelli-script-img"
+            decoding="sync"
+            fetchpriority="high"
+          />
         </div>
 
         <div class="lined-copy" id="linedCopy">
@@ -301,14 +307,13 @@
     padding: 2px 6px 4px;
   }
 
-  .greeting-heading {
-    margin: 0;
-    font-family: var(--font-letter);
-    font-size: clamp(20px, 5.4vw, 34px);
-    font-weight: 700;
-    color: var(--ink-rose);
-    text-align: center;
-    line-height: 1.15;
+  .nelli-script-img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(46px, 8.2vh, 84px);
+    object-fit: contain;
+    object-position: center;
   }
 
   .lined-copy {
@@ -419,7 +424,7 @@
   const linedCopy = document.getElementById("linedCopy");
   const replayBtn = document.getElementById("replayBtn");
 
-  ["/images/feliz-navidad.webp"].forEach((src) => {
+  ["/images/hola-nelli.webp", "/images/feliz-navidad.webp"].forEach((src) => {
     const img = new Image();
     img.decoding = "sync";
     img.src = src;
@@ -503,3 +508,4 @@
     new ResizeObserver(scheduleFit).observe(linedCopy);
   }
 </script>
+
