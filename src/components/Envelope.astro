@@ -104,10 +104,12 @@
     height: 100%;
     overflow: hidden;
     background: #fff5f8;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   :root {
-    --border-size: 16px;
+    --border-size: clamp(10px, 3vw, 16px);
     --stripe-pink-deep: #e87a9c;
     --stripe-pink-soft: #f9c8d8;
     --stripe-white: #ffffff;
@@ -153,12 +155,17 @@
     cursor: pointer;
     background: var(--stripe-bg);
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .airmail-border,
   .envelope-body {
     position: absolute;
-    inset: var(--border-size);
+    inset:
+      max(var(--border-size), env(safe-area-inset-top))
+      max(var(--border-size), env(safe-area-inset-right))
+      max(var(--border-size), env(safe-area-inset-bottom))
+      max(var(--border-size), env(safe-area-inset-left));
     border-radius: 14px;
   }
 
@@ -172,7 +179,11 @@
   .top-flap-wrap {
     position: absolute;
     z-index: 6;
-    inset: var(--border-size) var(--border-size) auto;
+    inset:
+      max(var(--border-size), env(safe-area-inset-top))
+      max(var(--border-size), env(safe-area-inset-right))
+      auto
+      max(var(--border-size), env(safe-area-inset-left));
     height: calc(49% + 4px);
     filter: drop-shadow(0 9px 15px rgba(135, 70, 96, 0.11));
   }
@@ -204,7 +215,7 @@
     top: calc(53.5% + 2px);
     left: 50%;
     transform: translate(-50%, -50%);
-    width: clamp(118px, 29vw, 156px);
+    width: clamp(110px, 29vw, 156px);
     aspect-ratio: 1;
     filter: drop-shadow(0 8px 16px rgba(165, 52, 92, 0.24));
   }
@@ -220,7 +231,7 @@
     position: absolute;
     z-index: 11;
     left: 50%;
-    bottom: 4.5%;
+    bottom: max(4.5%, env(safe-area-inset-bottom) + 12px);
     transform: translateX(-50%);
     width: min(76%, 320px);
     height: auto;
@@ -239,7 +250,11 @@
     display: none;
     justify-content: center;
     align-items: stretch;
-    padding: var(--border-size);
+    padding:
+      max(var(--border-size), env(safe-area-inset-top))
+      max(var(--border-size), env(safe-area-inset-right))
+      max(var(--border-size), env(safe-area-inset-bottom))
+      max(var(--border-size), env(safe-area-inset-left));
     background: var(--stripe-bg);
   }
 
@@ -258,7 +273,7 @@
     border-radius: 14px;
     display: flex;
     flex-direction: column;
-    padding: clamp(10px, 1.8vh, 20px) clamp(12px, 3vw, 56px) clamp(44px, 6vh, 58px);
+    padding: clamp(8px, 1.5vh, 18px) clamp(10px, 2.8vw, 52px) clamp(44px, 6.2vh, 58px);
     background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fcebf1 100%);
     overflow: hidden;
   }
@@ -274,7 +289,7 @@
     background: var(--paper-cream);
     border-radius: 10px;
     border: 2px solid rgba(217, 122, 154, 0.42);
-    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.8vw, 32px) clamp(10px, 1.8vh, 20px);
+    padding: clamp(8px, 1.6vh, 20px) clamp(12px, 2.8vw, 30px) clamp(8px, 1.6vh, 18px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -299,7 +314,7 @@
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(80px, 13vh, 136px);
+    height: clamp(64px, 12.5vh, 132px);
     object-fit: contain;
     object-position: left center;
   }
@@ -311,7 +326,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 2px;
-    margin: clamp(4px, 0.9vh, 10px) 0 0;
+    margin: clamp(4px, 0.8vh, 10px) 0 0;
   }
 
   .line-row {
@@ -322,10 +337,10 @@
     padding: 0 2px 3px 0;
     border-bottom: 1.5px solid rgba(217, 122, 154, 0.65);
     font-family: var(--font-letter);
-    font-size: clamp(15.5px, 4.1vw, 24px);
+    font-size: clamp(14px, 4.1vw, 24px);
     font-weight: 700;
     letter-spacing: -0.015em;
-    line-height: 1;
+    line-height: 1.05;
     color: var(--ink-dark);
     white-space: nowrap;
     overflow: hidden;
@@ -340,7 +355,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
     flex-shrink: 0;
     margin-top: clamp(6px, 1vh, 10px);
   }
@@ -355,7 +370,7 @@
 
   .de-line {
     font-family: var(--font-letter);
-    font-size: clamp(13px, 1.9vh, 18px);
+    font-size: clamp(12px, 1.8vh, 18px);
     font-weight: 700;
     color: var(--ink-rose);
     line-height: 1.1;
@@ -363,7 +378,7 @@
 
   .yisus-name {
     font-family: var(--font-letter);
-    font-size: clamp(18px, 2.7vh, 27px);
+    font-size: clamp(17px, 2.6vh, 27px);
     font-weight: 700;
     color: var(--ink-dark);
     line-height: 1.1;
@@ -379,7 +394,7 @@
   .wish-img {
     display: block;
     width: auto;
-    height: clamp(68px, 11vh, 118px);
+    height: clamp(58px, 10.8vh, 116px);
     object-fit: contain;
     mix-blend-mode: multiply;
   }
@@ -388,7 +403,7 @@
     position: fixed;
     left: 50%;
     transform: translateX(-50%);
-    bottom: clamp(8px, 1.4vh, 14px);
+    bottom: max(8px, env(safe-area-inset-bottom) + 6px);
     z-index: 30;
     padding: 6px 16px;
     border: 1px solid rgba(201, 59, 104, 0.32);
@@ -400,6 +415,7 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(135, 52, 82, 0.16);
+    -webkit-tap-highlight-color: transparent;
   }
 </style>
 
@@ -425,16 +441,38 @@
       row.style.fontSize = "";
     });
 
-    const baseSize = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
-    let size = baseSize;
-    const minSize = 11.5;
+    const baseWidth = linedCopy.clientWidth;
+    const rowHeight = rows[0].clientHeight || 28;
+    const maxByHeight = Math.max(10.5, rowHeight * 0.72);
+    const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
 
-    while (size > minSize && rows.some((row) => row.scrollWidth > row.clientWidth + 1)) {
-      size -= 0.5;
+    let size = Math.min(computedBase, maxByHeight);
+    const minSize = 9.5;
+
+    rows.forEach((row) => {
+      row.style.fontSize = `${size}px`;
+    });
+
+    while (
+      size > minSize &&
+      rows.some((row) => {
+        const span = row.querySelector("span");
+        const spanWidth = span ? span.getBoundingClientRect().width : row.scrollWidth;
+        return spanWidth > (row.clientWidth || baseWidth) - 2;
+      })
+    ) {
+      size -= 0.25;
       rows.forEach((row) => {
         row.style.fontSize = `${size}px`;
       });
     }
+  };
+
+  const scheduleFit = () => {
+    requestAnimationFrame(() => {
+      fitLinesToCard();
+      setTimeout(fitLinesToCard, 80);
+    });
   };
 
   const goToLetter = () => {
@@ -442,7 +480,7 @@
     exp.classList.remove("opening", "leaving");
     exp.classList.add("finished");
     letterScreen?.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(fitLinesToCard);
+    scheduleFit();
   };
 
   const goToEnvelope = () => {
@@ -465,8 +503,10 @@
   }, true);
 
   replayBtn?.addEventListener("click", goToEnvelope);
-  window.addEventListener("resize", fitLinesToCard);
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("orientationchange", scheduleFit);
+  window.addEventListener("load", scheduleFit);
   if (linedCopy && "ResizeObserver" in window) {
-    new ResizeObserver(fitLinesToCard).observe(linedCopy);
+    new ResizeObserver(scheduleFit).observe(linedCopy);
   }
 </script>
