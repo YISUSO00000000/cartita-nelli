@@ -282,13 +282,13 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 720px;
+    max-width: 740px;
     flex: 1;
     min-height: 0;
     background: var(--paper-cream);
     border-radius: 10px;
     border: 2px solid rgba(217, 122, 154, 0.42);
-    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 3vw, 32px) clamp(10px, 1.8vh, 20px);
+    padding: clamp(10px, 1.8vh, 22px) clamp(12px, 2.6vw, 32px) clamp(10px, 1.8vh, 20px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -308,7 +308,7 @@
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(64px, 12.2vh, 130px);
+    height: clamp(64px, 12vh, 128px);
     object-fit: contain;
     object-position: center;
   }
@@ -329,13 +329,13 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0 4px;
+    padding: 0 2px;
     border-bottom: 1.5px solid rgba(217, 122, 154, 0.55);
     font-family: var(--font-letter);
-    font-size: clamp(14px, 4vw, 23px);
+    font-size: clamp(15.5px, 4.4vw, 25px);
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
     color: var(--ink-dark);
     white-space: nowrap;
     overflow: hidden;
@@ -364,7 +364,7 @@
 
   .de-line {
     font-family: var(--font-letter);
-    font-size: clamp(12px, 1.8vh, 18px);
+    font-size: clamp(13px, 2vh, 19px);
     font-weight: 700;
     color: var(--ink-rose);
     line-height: 1.1;
@@ -372,7 +372,7 @@
 
   .yisus-name {
     font-family: var(--font-letter);
-    font-size: clamp(17px, 2.6vh, 27px);
+    font-size: clamp(19px, 2.9vh, 29px);
     font-weight: 700;
     color: var(--ink-dark);
     line-height: 1.1;
@@ -438,11 +438,11 @@
 
     const baseWidth = linedCopy.clientWidth;
     const rowHeight = rows[0].clientHeight || 28;
-    const maxByHeight = Math.max(10.5, rowHeight * 0.68);
-    const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
+    const maxByHeight = Math.max(11.5, rowHeight * 0.76);
+    const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 17;
 
     let size = Math.min(computedBase, maxByHeight);
-    const minSize = 9.5;
+    const minSize = 10.5;
 
     rows.forEach((row) => {
       row.style.fontSize = `${size}px`;
@@ -453,7 +453,7 @@
       rows.some((row) => {
         const span = row.querySelector("span");
         const spanWidth = span ? span.getBoundingClientRect().width : row.scrollWidth;
-        return spanWidth > (row.clientWidth || baseWidth) - 8;
+        return spanWidth > (row.clientWidth || baseWidth) - 6;
       })
     ) {
       size -= 0.25;
