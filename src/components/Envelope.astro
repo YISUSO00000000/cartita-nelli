@@ -304,16 +304,21 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    padding: 2px 6px 4px;
+    width: 100%;
+    padding: 4px 0 6px;
+    overflow: visible;
   }
 
   .nelli-script-img {
     display: block;
-    width: auto;
+    width: min(94%, 560px);
     max-width: 100%;
-    height: clamp(46px, 8.2vh, 84px);
+    max-height: clamp(82px, 15vh, 155px);
+    height: auto;
     object-fit: contain;
     object-position: center;
+    transform: scale(1.12);
+    transform-origin: center;
   }
 
   .lined-copy {
@@ -508,4 +513,5 @@
     new ResizeObserver(scheduleFit).observe(linedCopy);
   }
 </script>
+
 
