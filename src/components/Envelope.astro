@@ -43,33 +43,29 @@
     <article class="letter-sheet">
       <div class="paper-card">
         <div class="card-top-row">
-          <img
-            src="/images/hola-nelli.webp"
-            alt="Querida Nelli"
-            class="nelli-script-img"
-            decoding="sync"
-            fetchpriority="high"
-          />
+          <h1 class="greeting-heading">Feliz Navidad, bonita. ❤️🎄</h1>
         </div>
 
         <div class="lined-copy" id="linedCopy">
-          <div class="line-row"><span>Feliz Navidad, mi niña hermosa. Ojalá</span></div>
-          <div class="line-row"><span>esta noche te regale paz, abrazos que</span></div>
-          <div class="line-row"><span>curen y esa sonrisa que ilumina todo</span></div>
-          <div class="line-row"><span>cuando llegas.</span></div>
-          <div class="line-row"><span>Gracias por existir, por tu forma tan</span></div>
-          <div class="line-row"><span>bonita de ser y por hacer que hasta</span></div>
-          <div class="line-row"><span>los días simples se sientan especiales.</span></div>
-          <div class="line-row"><span>Que nunca te falte luz, cariño ni</span></div>
-          <div class="line-row"><span>motivos para presumir lo increíble</span></div>
-          <div class="line-row"><span>que eres. Hoy y siempre, te deseo lo</span></div>
-          <div class="line-row"><span>más bonito del mundo.</span></div>
+          <div class="line-row"><span>Jajaja, no quería dejar pasar esta noche sin</span></div>
+          <div class="line-row"><span>desearte una Navidad muy bonita. Me da mucho</span></div>
+          <div class="line-row"><span>gusto que hayamos coincidido y que poco a</span></div>
+          <div class="line-row"><span>poquito nos estemos conociendo. La verdad, me</span></div>
+          <div class="line-row"><span>gusta mucho platicar contigo y descubrir esa</span></div>
+          <div class="line-row"><span>personita tan linda que eres.</span></div>
+          <div class="line-row"><span>Espero que hoy te consientan mucho, que te</span></div>
+          <div class="line-row"><span>rías bastante, que disfrutes cada momentito y</span></div>
+          <div class="line-row"><span>que recibas todo ese cariño tan bonito que</span></div>
+          <div class="line-row"><span>mereces. Y bueno, ojalá esta sea una de muchas</span></div>
+          <div class="line-row"><span>Navidades en las que pueda desearte cosas</span></div>
+          <div class="line-row"><span>bonitas. Cuídate mucho, linda. Te mando un</span></div>
+          <div class="line-row"><span>abrazote.</span></div>
         </div>
 
         <div class="card-bottom-row">
           <div class="signoff-block">
             <div class="de-line">Con cariño de:</div>
-            <div class="yisus-name">Yisus ♥</div>
+            <div class="yisus-name">Yisus</div>
           </div>
           <div class="wish-img-wrap">
             <img
@@ -302,15 +298,17 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
+    padding: 2px 6px 4px;
   }
 
-  .nelli-script-img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: clamp(64px, 12vh, 128px);
-    object-fit: contain;
-    object-position: center;
+  .greeting-heading {
+    margin: 0;
+    font-family: var(--font-letter);
+    font-size: clamp(20px, 5.4vw, 34px);
+    font-weight: 700;
+    color: var(--ink-rose);
+    text-align: center;
+    line-height: 1.15;
   }
 
   .lined-copy {
@@ -332,7 +330,7 @@
     padding: 0 2px;
     border-bottom: 1.5px solid rgba(217, 122, 154, 0.55);
     font-family: var(--font-letter);
-    font-size: clamp(15.5px, 4.4vw, 25px);
+    font-size: clamp(14.5px, 4.1vw, 23px);
     font-weight: 700;
     letter-spacing: -0.012em;
     line-height: 1.08;
@@ -389,7 +387,7 @@
   .wish-img {
     display: block;
     width: auto;
-    height: clamp(58px, 10.6vh, 114px);
+    height: clamp(54px, 10vh, 108px);
     object-fit: contain;
     mix-blend-mode: multiply;
   }
@@ -421,7 +419,7 @@
   const linedCopy = document.getElementById("linedCopy");
   const replayBtn = document.getElementById("replayBtn");
 
-  ["/images/hola-nelli.webp", "/images/feliz-navidad.webp"].forEach((src) => {
+  ["/images/feliz-navidad.webp"].forEach((src) => {
     const img = new Image();
     img.decoding = "sync";
     img.src = src;
@@ -437,12 +435,12 @@
     });
 
     const baseWidth = linedCopy.clientWidth;
-    const rowHeight = rows[0].clientHeight || 28;
-    const maxByHeight = Math.max(11.5, rowHeight * 0.76);
-    const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 17;
+    const rowHeight = rows[0].clientHeight || 26;
+    const maxByHeight = Math.max(10.5, rowHeight * 0.74);
+    const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
 
     let size = Math.min(computedBase, maxByHeight);
-    const minSize = 10.5;
+    const minSize = 9.5;
 
     rows.forEach((row) => {
       row.style.fontSize = `${size}px`;
