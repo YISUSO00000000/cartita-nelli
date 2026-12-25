@@ -1,0 +1,8 @@
+﻿{
+  "name": "Para la más bonita",
+  "short_name": "Cartita",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#e87a9c"
+}
