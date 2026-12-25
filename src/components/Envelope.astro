@@ -43,15 +43,13 @@
     <article class="letter-sheet">
       <div class="paper-card">
         <div class="card-top-row">
-          <div class="salutation-block">
-            <img
-              src="/images/hola-nelli.webp"
-              alt="Querida Nelli"
-              class="nelli-script-img"
-              decoding="sync"
-              fetchpriority="high"
-            />
-          </div>
+          <img
+            src="/images/hola-nelli.webp"
+            alt="Querida Nelli"
+            class="nelli-script-img"
+            decoding="sync"
+            fetchpriority="high"
+          />
         </div>
 
         <div class="lined-copy" id="linedCopy">
@@ -249,7 +247,7 @@
     overflow: hidden;
     display: none;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     padding:
       max(var(--border-size), env(safe-area-inset-top))
       max(var(--border-size), env(safe-area-inset-right))
@@ -273,6 +271,8 @@
     border-radius: 14px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     padding: clamp(8px, 1.5vh, 18px) clamp(10px, 2.8vw, 52px) clamp(44px, 6.2vh, 58px);
     background: radial-gradient(circle at 50% 25%, #ffffff 0%, #fcebf1 100%);
     overflow: hidden;
@@ -283,13 +283,12 @@
     z-index: 2;
     width: 100%;
     max-width: 720px;
-    align-self: center;
     flex: 1;
     min-height: 0;
     background: var(--paper-cream);
     border-radius: 10px;
     border: 2px solid rgba(217, 122, 154, 0.42);
-    padding: clamp(8px, 1.6vh, 20px) clamp(12px, 2.8vw, 30px) clamp(8px, 1.6vh, 18px);
+    padding: clamp(10px, 1.8vh, 22px) clamp(14px, 3vw, 32px) clamp(10px, 1.8vh, 20px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -300,23 +299,18 @@
 
   .card-top-row {
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     flex-shrink: 0;
-  }
-
-  .salutation-block {
-    width: 100%;
-    min-width: 0;
   }
 
   .nelli-script-img {
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(64px, 12.5vh, 132px);
+    height: clamp(64px, 12.2vh, 130px);
     object-fit: contain;
-    object-position: left center;
+    object-position: center;
   }
 
   .lined-copy {
@@ -324,23 +318,24 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2px;
-    margin: clamp(4px, 0.8vh, 10px) 0 0;
+    justify-content: center;
+    margin: clamp(4px, 0.8vh, 10px) 0;
   }
 
   .line-row {
     flex: 1;
     min-height: 0;
     display: flex;
-    align-items: flex-end;
-    padding: 0 2px 3px 0;
-    border-bottom: 1.5px solid rgba(217, 122, 154, 0.65);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 4px;
+    border-bottom: 1.5px solid rgba(217, 122, 154, 0.55);
     font-family: var(--font-letter);
-    font-size: clamp(14px, 4.1vw, 24px);
+    font-size: clamp(14px, 4vw, 23px);
     font-weight: 700;
     letter-spacing: -0.015em;
-    line-height: 1.05;
+    line-height: 1.1;
     color: var(--ink-dark);
     white-space: nowrap;
     overflow: hidden;
@@ -348,7 +343,6 @@
 
   .line-row span {
     display: inline-block;
-    transform: translateY(1.5px);
   }
 
   .card-bottom-row {
@@ -363,9 +357,9 @@
   .signoff-block {
     flex: 1;
     min-width: 0;
-    text-align: left;
-    border-bottom: 1.5px solid rgba(217, 122, 154, 0.65);
-    padding-bottom: 3px;
+    text-align: center;
+    border-bottom: 1.5px solid rgba(217, 122, 154, 0.55);
+    padding-bottom: 4px;
   }
 
   .de-line {
@@ -389,12 +383,13 @@
     flex-shrink: 0;
     display: flex;
     align-items: flex-end;
+    justify-content: center;
   }
 
   .wish-img {
     display: block;
     width: auto;
-    height: clamp(58px, 10.8vh, 116px);
+    height: clamp(58px, 10.6vh, 114px);
     object-fit: contain;
     mix-blend-mode: multiply;
   }
@@ -443,7 +438,7 @@
 
     const baseWidth = linedCopy.clientWidth;
     const rowHeight = rows[0].clientHeight || 28;
-    const maxByHeight = Math.max(10.5, rowHeight * 0.72);
+    const maxByHeight = Math.max(10.5, rowHeight * 0.68);
     const computedBase = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
 
     let size = Math.min(computedBase, maxByHeight);
@@ -458,7 +453,7 @@
       rows.some((row) => {
         const span = row.querySelector("span");
         const spanWidth = span ? span.getBoundingClientRect().width : row.scrollWidth;
-        return spanWidth > (row.clientWidth || baseWidth) - 2;
+        return spanWidth > (row.clientWidth || baseWidth) - 8;
       })
     ) {
       size -= 0.25;
