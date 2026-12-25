@@ -55,17 +55,17 @@
         </div>
 
         <div class="lined-copy" id="linedCopy">
-          <div class="line-row">Feliz Navidad, mi niña hermosa. Ojalá</div>
-          <div class="line-row">esta noche te regale paz, abrazos que</div>
-          <div class="line-row">curen y esa sonrisa que ilumina todo</div>
-          <div class="line-row">cuando llegas.</div>
-          <div class="line-row">Gracias por existir, por tu forma tan</div>
-          <div class="line-row">bonita de ser y por hacer que hasta</div>
-          <div class="line-row">los días simples se sientan especiales.</div>
-          <div class="line-row">Que nunca te falte luz, cariño ni</div>
-          <div class="line-row">motivos para presumir lo increíble</div>
-          <div class="line-row">que eres. Hoy y siempre, te deseo lo</div>
-          <div class="line-row">más bonito del mundo.</div>
+          <div class="line-row"><span>Feliz Navidad, mi niña hermosa. Ojalá</span></div>
+          <div class="line-row"><span>esta noche te regale paz, abrazos que</span></div>
+          <div class="line-row"><span>curen y esa sonrisa que ilumina todo</span></div>
+          <div class="line-row"><span>cuando llegas.</span></div>
+          <div class="line-row"><span>Gracias por existir, por tu forma tan</span></div>
+          <div class="line-row"><span>bonita de ser y por hacer que hasta</span></div>
+          <div class="line-row"><span>los días simples se sientan especiales.</span></div>
+          <div class="line-row"><span>Que nunca te falte luz, cariño ni</span></div>
+          <div class="line-row"><span>motivos para presumir lo increíble</span></div>
+          <div class="line-row"><span>que eres. Hoy y siempre, te deseo lo</span></div>
+          <div class="line-row"><span>más bonito del mundo.</span></div>
         </div>
 
         <div class="card-bottom-row">
@@ -299,7 +299,7 @@
     display: block;
     width: auto;
     max-width: 100%;
-    height: clamp(82px, 13.5vh, 140px);
+    height: clamp(80px, 13vh, 136px);
     object-fit: contain;
     object-position: left center;
   }
@@ -307,24 +307,33 @@
   .lined-copy {
     flex: 1;
     min-height: 0;
-    display: grid;
-    grid-template-rows: repeat(11, minmax(0, 1fr));
-    margin: clamp(4px, 0.8vh, 8px) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2px;
+    margin: clamp(4px, 0.9vh, 10px) 0 0;
   }
 
   .line-row {
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: flex-end;
-    padding: 0 4px 1px 0;
+    padding: 0 2px 3px 0;
     border-bottom: 1.5px solid rgba(217, 122, 154, 0.65);
     font-family: var(--font-letter);
-    font-size: clamp(13.5px, 3.4vw, 22px);
+    font-size: clamp(15.5px, 4.1vw, 24px);
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    letter-spacing: -0.015em;
+    line-height: 1;
     color: var(--ink-dark);
     white-space: nowrap;
     overflow: hidden;
+  }
+
+  .line-row span {
+    display: inline-block;
+    transform: translateY(1.5px);
   }
 
   .card-bottom-row {
@@ -333,7 +342,7 @@
     justify-content: space-between;
     gap: 14px;
     flex-shrink: 0;
-    margin-top: clamp(4px, 0.8vh, 8px);
+    margin-top: clamp(6px, 1vh, 10px);
   }
 
   .signoff-block {
@@ -416,7 +425,7 @@
       row.style.fontSize = "";
     });
 
-    const baseSize = parseFloat(getComputedStyle(rows[0]).fontSize) || 15;
+    const baseSize = parseFloat(getComputedStyle(rows[0]).fontSize) || 16;
     let size = baseSize;
     const minSize = 11.5;
 
